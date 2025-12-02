@@ -2,27 +2,20 @@
   <div class="app">
     <header class="header">
       <h1>Cart System</h1>
-      <p>Sistem Keranjang Belanja dengan TypeScript</p>
+      <p>SELAMAT DATANG DI TOKO ELEKTRONIK KAMI!!!</p>
     </header>
-    
+
     <div class="container">
       <main class="main-content">
-        <ProductList 
-          :products="products" 
-          @add-to-cart="addToCart" 
-        />
+        <ProductList :products="products" @add-to-cart="addToCart" />
       </main>
-      
+
       <aside class="sidebar">
-        <ShoppingCart 
-          :cart="cart" 
-          @update-quantity="updateQuantity"
-          @remove-item="removeItem"
-          @clear-cart="clearCart"
-        />
+        <ShoppingCart :cart="cart" @update-quantity="updateQuantity" @remove-item="removeItem"
+          @clear-cart="clearCart" />
       </aside>
     </div>
-    
+
     <footer class="footer">
       <p>Total Item: {{ totalItems }} | Total Harga: Rp {{ formatPrice(cartTotal) }}</p>
     </footer>
@@ -106,7 +99,7 @@ const formatPrice = (price: number) => {
 
 const addToCart = (product: Product) => {
   const existingItem = cart.value.find(item => item.product.id === product.id)
-  
+
   if (existingItem) {
     existingItem.quantity += 1
   } else {
@@ -228,7 +221,7 @@ body {
   .container {
     flex-direction: column;
   }
-  
+
   .sidebar {
     min-width: 100%;
   }

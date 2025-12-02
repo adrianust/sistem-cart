@@ -24,7 +24,7 @@
                             @change="updateItemQuantity(item.product.id, item.quantity)">
                         <button @click="increaseQuantity(item.product.id)">+</button>
                         <button class="remove-item" @click="removeItem(item.product.id)">
-                            Hapus
+                            🗑️
                         </button>
                     </div>
                 </div>
@@ -60,7 +60,7 @@
                 <button class="clear-cart-btn" @click="$emit('clear-cart')">
                     Kosongkan Keranjang
                 </button>
-                <button class="checkout-btn">
+                <button class="checkout-btn" @click="onCheckout">
                     Checkout
                 </button>
             </div>
@@ -81,6 +81,7 @@ const emit = defineEmits<{
     'update-quantity': [productId: number, quantity: number]
     'remove-item': [productId: number]
     'clear-cart': []
+    'checkout': []
 }>()
 
 const totalItems = computed(() => {
@@ -126,6 +127,13 @@ const decreaseQuantity = (productId: number) => {
 const removeItem = (productId: number) => {
     emit('remove-item', productId)
 }
+
+const onCheckout = () => {
+    emit('checkout');
+    alert("Checkout berhasil! Terima kasih telah berbelanja 😊");
+}
+
+
 </script>
 
 <style scoped>
